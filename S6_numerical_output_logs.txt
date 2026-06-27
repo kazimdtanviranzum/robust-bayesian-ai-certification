@@ -1,0 +1,116 @@
+NTDS data: n = 26 failures, T = 250 days
+failure times: [9, 21, 32, 36, 43, 45, 50, 58, 63, 70, 71, 77, 78, 87, 91, 92, 95, 98, 104, 105, 116, 149, 156, 247, 249, 250]
+Grid MLE: a_hat = 34.11, b_hat = 0.00580
+MLE expected residual faults a*exp(-bT) = 8.00
+Credal set size: 18 priors
+
+Posterior summaries per prior (mu_a, cv_a, mu_b | E[a], E[b], E[residual at T]):
+  (30.0, 0.5, 0.005): E[a]=  37.72  E[b]= 0.00539  E[N_res(T)]= 11.82
+  (30.0, 0.5, 0.012): E[a]=  36.51  E[b]= 0.00592  E[N_res(T)]= 10.23
+  (30.0, 0.5, 0.025): E[a]=  36.07  E[b]= 0.00613  E[N_res(T)]=  9.65
+  (30.0, 1.0, 0.005): E[a]=  42.29  E[b]= 0.00494  E[N_res(T)]= 15.94
+  (30.0, 1.0, 0.012): E[a]=  39.91  E[b]= 0.00553  E[N_res(T)]= 13.25
+  (30.0, 1.0, 0.025): E[a]=  39.08  E[b]= 0.00577  E[N_res(T)]= 12.31
+  (50.0, 0.5, 0.005): E[a]=  44.64  E[b]= 0.00460  E[N_res(T)]= 17.78
+  (50.0, 0.5, 0.012): E[a]=  42.26  E[b]= 0.00516  E[N_res(T)]= 15.07
+  (50.0, 0.5, 0.025): E[a]=  41.41  E[b]= 0.00540  E[N_res(T)]= 14.08
+  (50.0, 1.0, 0.005): E[a]=  46.65  E[b]= 0.00459  E[N_res(T)]= 20.00
+  (50.0, 1.0, 0.012): E[a]=  43.20  E[b]= 0.00522  E[N_res(T)]= 16.26
+  (50.0, 1.0, 0.025): E[a]=  42.01  E[b]= 0.00547  E[N_res(T)]= 14.96
+  (90.0, 0.5, 0.005): E[a]=  59.30  E[b]= 0.00357  E[N_res(T)]= 31.76
+  (90.0, 0.5, 0.012): E[a]=  54.43  E[b]= 0.00414  E[N_res(T)]= 26.58
+  (90.0, 0.5, 0.025): E[a]=  52.61  E[b]= 0.00439  E[N_res(T)]= 24.64
+  (90.0, 1.0, 0.005): E[a]=  52.03  E[b]= 0.00427  E[N_res(T)]= 25.15
+  (90.0, 1.0, 0.012): E[a]=  47.21  E[b]= 0.00492  E[N_res(T)]= 20.07
+  (90.0, 1.0, 0.025): E[a]=  45.55  E[b]= 0.00519  E[N_res(T)]= 18.31
+Range of E[residual faults at T=250]: [9.65, 31.76]
+
+Cost ratios: c_test=0.2/day, c_fix=1.0, c_field=60.0
+
+Per-prior Bayes-optimal additional testing time x*: min=570, max=1600 days
+Nominal prior (50.0, 1.0, 0.012): x*_nominal = 905 days, cost = 323.02
+Gamma-minimax: x*_mm = 1600 days, worst-case cost = 535.01
+Worst-case cost if nominal rule used: 633.49 (excess over minimax: 98.48, 18.4%)
+
+Mission tau = 60 days, threshold r0 = 0.5
+R(0): nominal = 0.097, lower envelope = 0.045, upper envelope = 0.132
+Certification time, nominal rule:  x = 285 days
+Certification time, robust rule:   x = 545 days
+  r0=0.6: nominal x=375, robust x=710
+  r0=0.7: nominal x=500, robust x=935
+  r0=0.8: nominal x=680, robust x=1265
+  r0=0.9: nominal x=1040, robust x=1890
+True process: mode1 (a=38.0, b=0.03); mode2 (a=22.0, b=0.0035, t_c=120.0); T=300.0
+True E[N(T)] = 48.28; true residual content = 11.72
+Nominal prior: (45.0, 0.5, 0.03); |priors|=18, etas=[0.2, 0.5, 1.0], |extended credal set|=54
+
+Monte Carlo N=400 (mean n = 48.5):
+True residual: 11.72
+(i)  Nominal posterior mean: 1.39 (sd 1.17); underestimation factor 8.5x; 90% CI coverage 1.5%; P(mean >= truth) = 0.0%
+(ii) Prior-robust upper expectation (eta=1): 2.47 (sd 2.29); P(>= truth) = 1.0%
+(iii) Extended robust upper expectation: 20.15 (sd 7.30); P(>= truth) = 85.8%
+
+Representative campaign: n = 47
+
+Mission tau=100.0, r0=0.8; certification times (extra h) and TRUE reliability achieved:
+  nominal         : x=     40, true R = 0.049
+  prior-robust    : x=     90, true R = 0.080
+  extended-robust : x=    675, true R = 0.722
+  oracle          : x=    785, true R = 0.801
+  r0=0.7: nominal x=5 (trueR=0.033); extended x=465 (trueR=0.507)
+  r0=0.9: nominal x=100 (trueR=0.087); extended x=1100 (trueR=0.929)
+
+Stackelberg (regulator leader); c_test=0.05/h, c_recall=400.0, C_soc=2000.0, c_delay=0.04
+Robust regime equilibrium:  r0*=0.960, x=1785 h, true R=0.993, societal loss=84.7, developer cost=91.9
+Nominal regime equilibrium: r0*=0.960, x=170 h, true R=0.148, societal loss=1710.2
+Societal loss reduction from mandating robust rule: +1625.5 (95.0%)
+=== Criteria comparison (NTDS, full data) ===
+Nominal Bayes:        x* = 905 d; worst-case cost 633.5; worst-case regret 98.5
+Gamma-minimax:        x* = 1600 d; worst-case cost 535.0; worst-case regret 149.4
+Gamma-minimax regret: x* = 1065 d; worst-case cost 587.1; worst-case regret 52.6
+Worst-case cost under perfect prior knowledge: 535.0
+Price of prior ambiguity (W_mm - W_known): 0.0 (0.0%)
+Per-prior optimal x* range: 570 - 1600 d
+
+=== Cost-ratio sensitivity (NTDS) ===
+c_F=   20, c_T=0.1: x*_nom=  710, x*_mm= 1280, excess worst-case regret of nominal =  14.4%
+c_F=   20, c_T=0.2: x*_nom=  450, x*_mm=  840, excess worst-case regret of nominal =  10.4%
+c_F=   20, c_T=0.4: x*_nom=  235, x*_mm=  475, excess worst-case regret of nominal =   6.4%
+c_F=   60, c_T=0.1: x*_nom= 1265, x*_mm= 2165, excess worst-case regret of nominal =  21.7%
+c_F=   60, c_T=0.2: x*_nom=  905, x*_mm= 1600, excess worst-case regret of nominal =  18.4%
+c_F=   60, c_T=0.4: x*_nom=  610, x*_mm= 1110, excess worst-case regret of nominal =  14.0%
+c_F=  120, c_T=0.1: x*_nom= 1710, x*_mm= 2815, excess worst-case regret of nominal =  24.7%
+c_F=  120, c_T=0.2: x*_nom= 1270, x*_mm= 2175, excess worst-case regret of nominal =  22.8%
+c_F=  120, c_T=0.4: x*_nom=  910, x*_mm= 1610, excess worst-case regret of nominal =  19.0%
+
+=== Sequential monitoring (tau=60 d, r0=0.5) ===
+Nominal 'certify-now' indicator first exceeds r0 at: never within campaign
+Robust lower bound at campaign end: 0.045 (nominal 0.097)
+Ambiguity ratio (upper/lower) at k=10: 2.11; at k=26: 2.93
+
+=== Nested credal sets: |narrow|=4, |baseline|=18, |wide|=48 ===
+r0=0.5: nominal   285 | narrow   355 | baseline   545 | wide  1010
+r0=0.6: nominal   375 | narrow   460 | baseline   710 | wide  1305
+r0=0.7: nominal   500 | narrow   600 | baseline   935 | wide  1695
+r0=0.8: nominal   680 | narrow   800 | baseline  1265 | wide  2255
+r0=0.9: nominal  1040 | narrow  1180 | baseline  1890 | wide   inf
+=== Five inferential regimes (a2=22.0, truth=11.72, N=200) ===
+(i) Nominal GO                        : mean=  1.37 sd= 1.13  P(>=truth)=  0.0%
+(ii) Prior-robust GO (eta=1)          : mean=  2.43 sd= 2.16  P(>=truth)=  0.5%
+(iii) Model-robust GO+S (eta=1)       : mean=  2.43 sd= 2.16  P(>=truth)=  0.5%
+(iv) Tempered GO (18 priors x 3 eta)  : mean= 19.88 sd= 7.28  P(>=truth)= 86.0%
+(v) Full: {GO,S} x priors x eta       : mean= 19.88 sd= 7.28  P(>=truth)= 86.0%
+
+=== Severity sweep (N=120 per level) ===
+a2=  0.0 (truth  0.00): coverage nom= 79.2% prior=100.0% temper=100.0% full=100.0%
+a2=  6.0 (truth  3.20): coverage nom=  0.0% prior=  0.0% temper= 99.2% full= 99.2%
+a2= 12.0 (truth  6.40): coverage nom=  0.0% prior=  0.0% temper= 91.7% full= 91.7%
+a2= 22.0 (truth 11.72): coverage nom=  0.0% prior=  3.3% temper= 87.5% full= 87.5%
+a2= 36.0 (truth 19.18): coverage nom=  0.8% prior=  9.2% temper= 84.2% full= 84.2%
+
+=== Audit mechanism (r0*=0.96) ===
+Nominal rule: x=170 h, perceived dev cost=24.1, true dev cost=349.2, true R=0.148
+Robust rule:  x=1780 h, perceived dev cost=104.9, true dev cost=91.7, true R=0.993
+Perceived saving from deviating to nominal: 80.8
+Minimal expected audit penalty qF for incentive compatibility: 80.8
+(e.g., audit prob q=0.10 -> fine F >= 808; q=0.30 -> F >= 269)
